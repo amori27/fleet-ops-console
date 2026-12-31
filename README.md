@@ -1,6 +1,6 @@
 # Fleet Ops Console API
 
-Mission-critical backend for satellite and vehicle fleet operations. Built with FastAPI, SQLAlchemy 2.0 async, PostgreSQL, and ARQ.
+Backend for satellite and vehicle fleet operations. Built with FastAPI, SQLAlchemy 2.0 async, PostgreSQL, and ARQ.
 
 ## Quick Start
 

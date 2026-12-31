@@ -28,6 +28,6 @@ class DeviceFilter(BaseModel):
     search: str | None = None
 
 
-from app.schemas.telemetry import TelemetryRead  # noqa: E402, F811
+from app.schemas.telemetry import TelemetryRead
 
 DeviceDetail.model_rebuild()

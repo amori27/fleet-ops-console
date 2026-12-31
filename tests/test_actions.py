@@ -1,7 +1,7 @@
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.action import Action, ActionStatus
+from app.models.action import ActionStatus
 from app.repositories.action_repo import (
     create_action_idempotent,
     transition_action,
@@ -21,14 +21,10 @@ class TestActionIdempotency:
             "created_by": "test-commander",
         }
 
-        action1, created1 = await create_action_idempotent(
-            async_session, **payload
-        )
+        action1, created1 = await create_action_idempotent(async_session, **payload)
         assert created1 is True
 
-        action2, created2 = await create_action_idempotent(
-            async_session, **payload
-        )
+        action2, created2 = await create_action_idempotent(async_session, **payload)
         assert created2 is False
         assert action2.id == action1.id
 
@@ -66,9 +62,7 @@ class TestActionIdempotency:
             "created_by": "test-commander",
         }
 
-        action1, created1 = await create_action_idempotent(
-            async_session, **payload
-        )
+        action1, created1 = await create_action_idempotent(async_session, **payload)
         assert created1 is True
 
         for _ in range(3):

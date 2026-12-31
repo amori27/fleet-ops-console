@@ -1,9 +1,8 @@
 import hashlib
 import uuid
 from collections.abc import AsyncGenerator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import text
@@ -12,7 +11,6 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from app.db.base import Base
 from app.models.action import Action, ActionStatus
 from app.models.device import Device
-from app.models.telemetry import TelemetryEvent
 
 
 @pytest_asyncio.fixture(scope="session")
@@ -99,7 +97,7 @@ async def device_factory(async_session: AsyncSession):
                     region=region,
                     status=status,
                     api_key_hash=hashlib.sha256(f"key-{i}".encode()).hexdigest(),
-                    last_seen=datetime.now(timezone.utc),
+                    last_seen=datetime.now(UTC),
                 )
                 session = session or async_session
                 session.add(device)

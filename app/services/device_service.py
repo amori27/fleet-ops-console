@@ -1,9 +1,7 @@
 import uuid
-from collections.abc import Sequence
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.device import Device
 from app.repositories import device_repo, telemetry_repo
 from app.schemas.device import DeviceDetail, DeviceRead
 from app.schemas.pagination import CursorPage

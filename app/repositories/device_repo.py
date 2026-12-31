@@ -98,9 +98,7 @@ async def list_devices(
     return items, next_cursor
 
 
-async def get_device(
-    session: AsyncSession, device_id: uuid.UUID
-) -> Device | None:
+async def get_device(session: AsyncSession, device_id: uuid.UUID) -> Device | None:
     return await session.scalar(select(Device).where(Device.id == device_id))
 
 

@@ -23,9 +23,7 @@ async def get_current_device(
         raise DeviceAuthError("Missing X-API-Key header")
 
     hashed = hashlib.sha256(api_key.encode()).hexdigest()
-    device = await session.scalar(
-        select(Device).where(Device.api_key_hash == hashed)
-    )
+    device = await session.scalar(select(Device).where(Device.api_key_hash == hashed))
     if not device:
         raise DeviceAuthError("Invalid API key")
     return device
