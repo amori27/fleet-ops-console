@@ -28,11 +28,10 @@ async def lifespan(app: FastAPI):
             from arq import create_pool
             from arq.connections import RedisSettings
             from arq.worker import Worker
+
             from app.telemetry.dispatcher import dispatch_action
 
-            redis_pool = await create_pool(
-                RedisSettings.from_dsn(settings.redis_url)
-            )
+            redis_pool = await create_pool(RedisSettings.from_dsn(settings.redis_url))
             app.state.redis_pool = redis_pool
 
             worker = Worker(
@@ -44,8 +43,10 @@ async def lifespan(app: FastAPI):
             )
             worker_task = asyncio.create_task(worker.async_run())
             logger.info("ARQ worker started", redis_url=settings.redis_url)
-        except Exception as exc:
-            logger.warning("Redis unavailable, running without ARQ worker", error=str(exc))
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(
+                "Redis unavailable, running without ARQ worker", error=str(exc)
+            )
 
     logger.info("fleet_api_started")
 

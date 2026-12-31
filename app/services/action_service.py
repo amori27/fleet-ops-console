@@ -1,9 +1,8 @@
 import uuid
-from collections.abc import Sequence
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.action import Action, ActionStatus
+from app.models.action import ActionStatus
 from app.repositories import action_repo
 from app.schemas.action import ActionRead
 from app.schemas.pagination import CursorPage

@@ -1,6 +1,6 @@
 import asyncio
 
-from fastapi import APIRouter, Query, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, HTTPException, Query, WebSocket, WebSocketDisconnect
 
 from app.auth.ops_auth import verify_token
 from app.services.pubsub import PubSub
@@ -14,8 +14,8 @@ async def fleet_updates(
     token: str = Query(...),
 ):
     try:
-        ops_user = verify_token(token)
-    except Exception:
+        verify_token(token)
+    except HTTPException:
         await websocket.close(code=1008)
         return
 

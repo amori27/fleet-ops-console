@@ -1,7 +1,5 @@
-import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
-import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.repositories.telemetry_repo import get_latest_telemetry, upsert_telemetry
@@ -14,7 +12,7 @@ class TestTelemetryUpsert:
         device = await device_factory.create(async_session)
         record = {
             "device_id": device.id,
-            "recorded_at": datetime.now(timezone.utc),
+            "recorded_at": datetime.now(UTC),
             "battery_level": 85.5,
             "lat": 10.0,
             "lng": 20.0,
@@ -32,7 +30,7 @@ class TestTelemetryUpsert:
         self, async_session: AsyncSession, device_factory
     ) -> None:
         device = await device_factory.create(async_session)
-        recorded_at = datetime.now(timezone.utc)
+        recorded_at = datetime.now(UTC)
 
         record = {
             "device_id": device.id,
@@ -54,7 +52,7 @@ class TestTelemetryUpsert:
         self, async_session: AsyncSession, device_factory
     ) -> None:
         device = await device_factory.create(async_session)
-        recorded_at = datetime.now(timezone.utc)
+        recorded_at = datetime.now(UTC)
 
         record = {
             "device_id": device.id,
@@ -72,7 +70,7 @@ class TestTelemetryUpsert:
         self, async_session: AsyncSession, device_factory
     ) -> None:
         device = await device_factory.create(async_session)
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
 
         records = [
             {

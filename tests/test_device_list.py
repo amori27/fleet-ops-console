@@ -1,4 +1,3 @@
-import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.repositories.device_repo import _decode_cursor, list_devices
@@ -39,9 +38,7 @@ class TestKeysetPagination:
         items, _ = await list_devices(async_session, status="offline", limit=100)
         assert len(items) == 10
 
-    async def test_empty_result(
-        self, async_session: AsyncSession
-    ) -> None:
+    async def test_empty_result(self, async_session: AsyncSession) -> None:
         items, next_cursor = await list_devices(async_session, limit=50)
         assert len(items) == 0
         assert next_cursor is None
@@ -51,7 +48,7 @@ class TestKeysetPagination:
     ) -> None:
         await device_factory.create_batch(async_session, 2)
 
-        items, next_cursor = await list_devices(async_session, limit=1)
+        _, next_cursor = await list_devices(async_session, limit=1)
         assert next_cursor is not None
 
         decoded = _decode_cursor(next_cursor)

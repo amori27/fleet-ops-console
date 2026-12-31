@@ -4,16 +4,18 @@ Revision ID: 001
 Revises:
 Create Date: 2026-06-26
 """
-from typing import Sequence, Union
+
+from collections.abc import Sequence
 
 import sqlalchemy as sa
-from alembic import op
 from sqlalchemy.dialects import postgresql
 
+from alembic import op
+
 revision: str = "001"
-down_revision: Union[str, None] = None
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | None = None
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
@@ -27,16 +29,28 @@ def upgrade() -> None:
         sa.Column("status", sa.String(), nullable=False),
         sa.Column("api_key_hash", sa.String(), nullable=False),
         sa.Column("last_seen", sa.DateTime(timezone=True), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
     )
 
     op.create_table(
         "telemetry_events",
         sa.Column("id", postgresql.UUID(as_uuid=True), primary_key=True),
-        sa.Column("device_id", postgresql.UUID(as_uuid=True), sa.ForeignKey("devices.id"), nullable=False, index=True),
+        sa.Column(
+            "device_id",
+            postgresql.UUID(as_uuid=True),
+            sa.ForeignKey("devices.id"),
+            nullable=False,
+            index=True,
+        ),
         sa.Column("recorded_at", sa.DateTime(timezone=True), nullable=False),
-        sa.Column("received_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
+        sa.Column(
+            "received_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
         sa.Column("battery_level", sa.Float(), nullable=True),
         sa.Column("lat", sa.Float(), nullable=True),
         sa.Column("lng", sa.Float(), nullable=True),
@@ -44,7 +58,9 @@ def upgrade() -> None:
         sa.Column("signal_strength", sa.Float(), nullable=True),
         sa.Column("cpu_temp", sa.Float(), nullable=True),
         sa.Column("payload", postgresql.JSONB, default=dict),
-        sa.UniqueConstraint("device_id", "recorded_at", name="uq_telemetry_device_time"),
+        sa.UniqueConstraint(
+            "device_id", "recorded_at", name="uq_telemetry_device_time"
+        ),
         sa.CheckConstraint(
             "battery_level IS NULL OR (battery_level >= 0 AND battery_level <= 100)",
             name="ck_telemetry_battery_range",
@@ -54,14 +70,23 @@ def upgrade() -> None:
     op.create_table(
         "actions",
         sa.Column("id", postgresql.UUID(as_uuid=True), primary_key=True),
-        sa.Column("device_id", postgresql.UUID(as_uuid=True), sa.ForeignKey("devices.id"), nullable=False),
+        sa.Column(
+            "device_id",
+            postgresql.UUID(as_uuid=True),
+            sa.ForeignKey("devices.id"),
+            nullable=False,
+        ),
         sa.Column("idempotency_key", sa.String(), nullable=False, unique=True),
         sa.Column("action_type", sa.String(), nullable=False),
         sa.Column("payload", postgresql.JSONB, default=dict),
         sa.Column("status", sa.String(), nullable=False, default="PENDING"),
         sa.Column("created_by", sa.String(), nullable=False),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now()
+        ),
     )
 
     op.create_index(

@@ -1,19 +1,16 @@
 # Fleet Ops Console Documentation
 
-Welcome to the Fleet Ops Console documentation.
+Reference notes for Fleet Ops Console.
 
 ## Overview
 
-Mission-critical backend for satellite and vehicle fleet operations. Built with FastAPI, SQLAlchemy 2.0 async, PostgreSQL, and ARQ.
+Backend for satellite and vehicle fleet operations. Built with FastAPI, SQLAlchemy 2.0 async, PostgreSQL, and ARQ.
 
 ## Table of Contents
 
 - [Getting Started](../README.md#quick-start)
 - [API Endpoints](../README.md#api-endpoints)
 - [Architecture](../README.md#architecture)
-- [Authentication](../README.md#dual-auth)
-- [Development](./development.md) (coming soon)
-- [Deployment](./deployment.md) (coming soon)
 
 ## Project
 

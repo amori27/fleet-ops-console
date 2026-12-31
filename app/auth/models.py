@@ -1,5 +1,4 @@
 import enum
-import uuid
 
 from pydantic import BaseModel
 

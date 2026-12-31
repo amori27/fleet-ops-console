@@ -17,7 +17,10 @@ OPS_USERS: dict[str, OpsUser] = {
         id="u-viewer", username="ops-viewer", role=Role.VIEWER, token="viewer-token"
     ),
     "commander-token": OpsUser(
-        id="u-cmdr", username="ops-commander", role=Role.COMMANDER, token="commander-token"
+        id="u-cmdr",
+        username="ops-commander",
+        role=Role.COMMANDER,
+        token="commander-token",
     ),
     "admin-token": OpsUser(
         id="u-admin", username="ops-admin", role=Role.ADMIN, token="admin-token"
@@ -56,7 +59,9 @@ async def get_current_ops_user(request: Request) -> OpsUser:
 
 
 def require_role(required: Role) -> Callable:
-    async def dependency(current_user: OpsUser = Depends(get_current_ops_user)) -> OpsUser:
+    async def dependency(
+        current_user: OpsUser = Depends(get_current_ops_user),
+    ) -> OpsUser:
         if current_user.role.value < required.value:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,

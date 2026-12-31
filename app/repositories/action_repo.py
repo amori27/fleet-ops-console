@@ -98,7 +98,5 @@ async def list_actions_for_device(
     return items, next_cursor
 
 
-async def get_action(
-    session: AsyncSession, action_id: uuid.UUID
-) -> Action | None:
+async def get_action(session: AsyncSession, action_id: uuid.UUID) -> Action | None:
     return await session.scalar(select(Action).where(Action.id == action_id))

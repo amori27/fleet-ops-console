@@ -6,13 +6,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.device_auth import get_current_device
 from app.auth.models import Role
-from app.auth.ops_auth import get_current_ops_user, require_role
+from app.auth.ops_auth import require_role
 from app.db.engine import get_db
 from app.models.device import Device as DeviceORM
 from app.schemas.action import ActionCreate, ActionRead
 from app.schemas.device import DeviceDetail, DeviceRead
 from app.schemas.pagination import CursorPage
-from app.schemas.telemetry import TelemetryBatch, TelemetryRead
+from app.schemas.telemetry import TelemetryBatch
 from app.services import action_service, device_service, telemetry_service
 
 router = APIRouter(prefix="/fleet", tags=["fleet"])
